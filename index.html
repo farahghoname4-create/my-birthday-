@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Birth Day Test</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            background-color: rgb(247, 222, 239);
+            color: rgb(226, 43, 171);
+        }
+        h1 { color: #f7419c; }
+        input { color: #b30363; }
+        .sticker-top    { position: fixed; top: 10px; right: 10px; width: 150px; pointer-events: none; }
+        .sticker-bottom { position: fixed; bottom: 10px; left: 10px; width: 150px; pointer-events: none; }
+        .my-button {
+            display: inline-block;
+            background-color: rgb(219, 82, 128);
+            color: pink;
+            padding: 10px 20px;
+            border-radius: 10px;
+            transition: 0.5s;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .my-button:hover { background-color: rgb(223, 28, 93); color: rgb(243, 231, 57); }
+    </style>
+</head>
+<body>
+
+    <img src="axolotl.png" class="sticker-top" alt="">
+    <img src="axolotl2.png" class="sticker-bottom" alt="">
+
+    <div>
+        <h1>HELLO USER</h1>
+        <strong>enter your</strong>
+        <label for="name">name:</label>
+        <input type="text" id="name">
+        <br><br>
+        <strong>enter your</strong>
+        <label for="age">age:</label>
+        <input type="number" id="age">
+        <br><br><br>
+        <a href="question1.html" class="my-button" id="start">go to the next page</a>
+    </div>
+
+    <script>
+        document.getElementById("start").onclick = function () {
+            sessionStorage.clear();
+            sessionStorage.setItem("name", document.getElementById("name").value.trim());
+            sessionStorage.setItem("age", document.getElementById("age").value);
+        };
+    </script>
+</body>
+</html>

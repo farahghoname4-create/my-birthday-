@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 3</title>
+    <style>
+        body 
+        {
+            margin:0; 
+            padding:25px 15px; 
+            font-family:Arial,sans-serif; 
+            text-align:center;
+            background:#fff0f6; 
+            min-height:100vh; 
+            box-sizing:border-box; 
+            }
+            h2, h3 {
+             color:#e75480;
+              }
+        .sticker-top   
+         {
+             position:fixed; 
+             top:0; 
+             right:0; 
+             width:130px; 
+             pointer-events:none; 
+             }
+        .sticker-bottom 
+            { 
+                position:fixed; 
+                bottom:0; 
+                left:0; 
+                width:130px; 
+                pointer-events:none;
+                     }
+        #score 
+        { 
+            font-size:22px; 
+            font-weight:bold; 
+            color:#e75480; 
+            }
+        .images 
+        { 
+            display:flex; 
+            justify-content:center; 
+            gap:35px; 
+            flex-wrap:wrap; 
+            margin-top:25px;
+            position:relative;
+            z-index:1; 
+            }
+        .choice 
+        { 
+            width:150px; 
+            cursor:pointer; }
+        .choice img
+         {
+             display:block; 
+             width:90%; 
+             height:185px; 
+             object-fit:cover; 
+             margin:0 auto;
+            border:3px solid #f5146a; 
+            border-radius:15px; 
+            }
+        .result
+         {
+             margin-top:10px; 
+            font-size:22px; 
+            font-weight:bold; 
+            min-height:28px; 
+            }
+        .correct { color:green; }
+        .wrong { color:red; }
+        .my-button
+             { 
+                display:inline-block;
+                margin-top:30px;
+                background:pink;
+                color:#e75480;
+                text-decoration:none;
+                font-weight:bold; 
+                font-size:18px; 
+                padding:10px 30px;
+                border-radius:10px; 
+                position:relative; 
+                z-index:1;
+                         }
+        .my-button:hover {
+             background:rgb(226,65,119);
+            color:rgb(243,231,57); 
+            }
+        #next {
+             visibility:hidden;
+              }
+    </style>
+</head>
+<body>
+
+    <img src="axolotl.png" class="sticker-top" alt="">
+    <img src="axolotl2.png" class="sticker-bottom" alt="">
+
+    <h2>pick the correct answer 🎀</h2>
+    <h3>who is my favourit artist</h3>
+    <div>Score: <span id="score">0</span></div>
+
+    <div class="images">
+        <div class="choice" onclick="checkAnswer(1, 'amer mounib', this)">
+            <img src="amer mounib.jpg" alt="soqutra">
+            <div class="result"></div>
+        </div>
+        <div class="choice" onclick="checkAnswer(3, 'amr diab', this)">
+            <img src="amr diab.jpg" alt="opal">
+            <div class="result"></div>
+        </div>
+    </div>
+
+    <a href="question5.html" class="my-button" id="next">next</a>
+
+    <script>
+        let score = Number(sessionStorage.getItem("score")) || 3;
+        let answered = false;
+        document.getElementById("score").textContent = score;
+
+        function checkAnswer(number, answer, element) {
+            if (answered) return;
+            answered = true;
+
+            const result = element.querySelector(".result");
+            if (number === 3) {
+                score++;
+                result.textContent = "✔ correct";
+                result.classList.add("correct");
+            } else {
+                result.textContent = "✘ wrong";
+                result.classList.add("wrong");
+            }
+
+            sessionStorage.setItem("q3", answer);
+            sessionStorage.setItem("score", score);
+            document.getElementById("score").textContent = score;
+            document.getElementById("next").style.visibility = "visible";
+        }
+    </script>
+</body>
+</html>

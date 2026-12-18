@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Describe me</title>
+    <style>
+        body 
+        {
+             margin:0; 
+             padding:25px 15px; 
+             font-family:Arial,sans-serif; 
+             text-align:center;
+             background:#fff0f6; 
+             min-height:100vh; 
+             box-sizing:border-box; 
+             }
+        h1, h3 
+        { 
+            color:#e75480; 
+            }
+        .sticker-top    
+        {
+             position:fixed; 
+             right:0; 
+             width:130px; 
+             pointer-events:none; 
+             }
+        .sticker-bottom 
+        {
+             position:fixed; 
+             bottom:0; 
+             left:0; 
+             width:130px; 
+             pointer-events:none; 
+             }
+        .box 
+        { 
+            max-width:500px; 
+            margin:25px auto 0; 
+            position:relative; 
+            z-index:1; 
+            }
+        #friendName, textarea 
+        { 
+            width:100%; 
+            box-sizing:border-box; 
+            padding:12px; 
+            font-size:16px;
+            font-family:Arial,sans-serif; 
+            color:#e75480; 
+            border:3px solid #ffc0cb;
+            border-radius:15px; 
+            outline:none; 
+            }
+        #friendName { 
+            margin-bottom:12px; 
+            }
+        textarea { 
+            height:160px; 
+            resize:vertical; 
+            }
+        #counter {
+                margin-top:8px;
+                color:#e75480; 
+                }
+        .my-button 
+        { 
+            display:inline-block; 
+            margin-top:30px; 
+            background:pink; 
+            color:#e75480; 
+            border:none;
+            text-decoration:none; 
+            font-weight:bold; 
+            font-size:18px; 
+            padding:10px 30px;
+            border-radius:10px; 
+            cursor:pointer; 
+            position:relative; 
+            z-index:1; 
+            }
+        .my-button:hover {
+             background:rgb(226,65,119); 
+             color:rgb(243,231,57); 
+             }
+        #next { 
+            visibility:hidden; 
+            }
+    </style>
+</head>
+<body>
+
+    <img src="axolotl.png" class="sticker-top" alt="">
+    <img src="axolotl2.png" class="sticker-bottom" alt="">
+
+    <h1>describe me 🎀</h1>
+    <h3>write what you think about me in the box 💗</h3>
+
+    <div class="box">
+        <input id="friendName" type="text" placeholder="your name (optional)">
+        <textarea id="description" maxlength="300" placeholder="describe me"></textarea>
+        <div id="counter">0 / 300</div>
+        <button class="my-button" id="save">save 💌</button>
+    </div>
+
+    <a href="quistion3.html" class="my-button" id="next">next</a>
+
+    <script>
+    
+        const FORM_URL = "https://formspree.io/f/mljngqol";
+        const textarea = document.getElementById("description");
+        const nameInput = document.getElementById("friendName");
+        const saveBtn = document.getElementById("save");
+        const get = key => sessionStorage.getItem(key) || "-";
+
+        nameInput.value = sessionStorage.getItem("name") || "";
+
+        textarea.addEventListener("input", function () {
+            document.getElementById("counter").textContent = textarea.value.length + " / 300";
+        });
+
+        saveBtn.onclick = async function () {
+            const text = textarea.value.trim();
+            if (!text) {
+                alert("Write something first 💗");
+                return;
+            }
+            saveBtn.disabled = true;
+            saveBtn.textContent = "sending...";
+
+            try {
+                const response = await fetch(FORM_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                    body: JSON.stringify({
+                        name: nameInput.value.trim() || "anonymous",
+                        age: get("age"),
+                        favorite_color: get("q1"),
+                        favorite_drink: get("q2"),
+                        favorite_book: get("q3"),
+                        score: (sessionStorage.getItem("score") || "0") + " / 3",
+                        message: text
+                    })
+                });
+                if (!response.ok) throw new Error();
+                saveBtn.textContent = "sent 💗";
+                document.getElementById("next").style.visibility = "visible";
+            } catch (error) {
+                alert("Something went wrong, try again 😢");
+                saveBtn.disabled = false;
+                saveBtn.textContent = "save 💌";
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 3</title>
+    <style>
+        body 
+        {
+            margin:0; 
+            padding:25px 15px; 
+            font-family:Arial,sans-serif; 
+            text-align:center;
+            background:#fff0f6; 
+            min-height:100vh; 
+            box-sizing:border-box; 
+            }
+            h2, h3 {
+             color:#e75480;
+              }
+        .sticker-top   
+         {
+             position:fixed; 
+             top:0; 
+             right:0; 
+             width:130px; 
+             pointer-events:none; 
+             }
+        .sticker-bottom 
+            { 
+                position:fixed; 
+                bottom:0; 
+                left:0; 
+                width:130px; 
+                pointer-events:none;
+                     }
+        #score 
+        { 
+            font-size:22px; 
+            font-weight:bold; 
+            color:#e75480; 
+            }
+        .options 
+        {
+             max-width:400px; 
+             margin:25px auto 0; 
+             position:relative; 
+             z-index:1; 
+             }
+        .choice 
+        { 
+            background:white; 
+            color:#e75480; 
+            font-size:20px; 
+            font-weight:bold;
+            padding:15px; 
+            margin-bottom:15px; 
+            cursor:pointer;
+            border:3px solid #f5146a; 
+            border-radius:15px; 
+            }
+        .choice:hover 
+        { 
+            background:#ffe0ec; 
+            }
+        .result 
+        { 
+            margin-top:6px; 
+            font-size:18px; 
+            min-height:22px; 
+            }
+        .correct 
+        { 
+            color:green; 
+            }
+        .wrong 
+        { 
+            color:red; 
+            }
+        .result
+         {
+             margin-top:10px; 
+            font-size:22px; 
+            font-weight:bold; 
+            min-height:28px; 
+            }
+        .correct { color:green; }
+        .wrong { color:red; }
+        .my-button
+             { 
+                display:inline-block;
+                margin-top:30px;
+                background:pink;
+                color:#e75480;
+                text-decoration:none;
+                font-weight:bold; 
+                font-size:18px; 
+                padding:10px 30px;
+                border-radius:10px; 
+                position:relative; 
+                z-index:1;
+                         }
+        .my-button:hover {
+             background:rgb(226,65,119);
+            color:rgb(243,231,57); 
+            }
+        #next {
+             visibility:hidden;
+              }
+    </style>
+</head>
+<body>
+
+    <img src="axolotl.png" class="sticker-top" alt="">
+    <img src="axolotl2.png" class="sticker-bottom" alt="">
+
+    <h2>pick the correct answer 🎀</h2>
+    <h3>what is my favorite song </h3>
+    <div>Score: <span id="score">0</span></div>
+
+    <div class="options">
+        <div class="choice" onclick="checkAnswer(1, 'El-neyya', this)">
+            El-neyya
+            <div class="result"></div>
+        </div>
+        <div class="choice" onclick="checkAnswer(2, 'Elwa2t eldai'3, this)">
+            Elwa2t eldai
+            <div class="result"></div>
+        </div>
+        <div class="choice" onclick="checkAnswer(3, 'mo4 da ely e5tarth', this)">
+            mo4 da ely e5tarth
+            <div class="result"></div>
+        </div>
+    </div>
+
+
+    <a href="question2.html" class="my-button" id="next">next</a>
+
+    <script>
+        let score = Number(sessionStorage.getItem("score")) || 0;
+        let answered = false;
+        document.getElementById("score").textContent = score;
+
+        function checkAnswer(number, answer, element) {
+            if (answered) return;
+            answered = true;
+
+            const result = element.querySelector(".result");
+            if (number === 1) {
+                score++;
+                result.textContent = "✔ correct";
+                result.classList.add("correct");
+            } else {
+                result.textContent = "✘ wrong";
+                result.classList.add("wrong");
+            }
+
+            sessionStorage.setItem("q1", answer);
+            sessionStorage.setItem("score", score);
+            document.getElementById("score").textContent = score;
+            document.getElementById("next").style.visibility = "visible";
+        }
+    </script>
+</body>
+</html>

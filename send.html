@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Send</title>
+</head>
+<body style="background:pink; text-align:center; padding-top:100px; font-family:sans-serif;">
+
+  <h2>دوسي هنا عشان إجاباتك توصلني 💗</h2>
+  <button id="send">Send</button>
+
+<script>
+const button = document.getElementById('send');
+
+button.onclick = function () {
+  button.disabled = true;
+
+  const data = new FormData();
+  ['name', 'q1', 'q2', 'description', 'score'].forEach(function (key) {
+    data.append(key, sessionStorage.getItem(key) || '-');
+  });
+
+  fetch('https://formspree.io/f/YOUR_ID', {
+    method: 'POST',
+    body: data,
+    headers: { 'Accept': 'application/json' }
+  })
+  .then(function (response) {
+    if (!response.ok) throw new Error();
+    button.textContent = 'اتبعت 💗';
+  })
+  .catch(function () {
+    alert('حصلت مشكلة، جربي تاني');
+    button.disabled = false;
+  });
+};
+</script>
+</body>
+</html>
